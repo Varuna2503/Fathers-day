@@ -647,10 +647,10 @@ function initLetter() {
 
   // Load saved letter if exists
   const savedLetter = localStorage.getItem('savedLetter');
-  if (savedLetter) {
+  if (savedLetter !== null) {
     textarea.value = savedLetter;
-    charCounter.textContent = savedLetter.length;
   }
+  charCounter.textContent = textarea.value.length;
 
   // Update char counter
   textarea.addEventListener('input', () => {
